@@ -1,11 +1,18 @@
-import PIL 
-from PIL import Image
-import os
-os.chdir('task_1\imgs')
-directory = os.getcwd()
-whats_inside = os.listdir()
+from PIL import Image, ImageFilter, ImageDraw
 
-for i in range(len(whats_inside)):
-    with Image.open(whats_inside[i]) as img:
-        img.load()
-    img.show()
+class ImageProcessor:
+    def __init__(self, arr_imgs):
+        self.arr_imgs = arr_imgs
+
+    def ImgProc(self,arr_imgs):
+        try:
+            choice_img = int(input("Выбирите фото номера из списка"))
+            name = arr_imgs[choice_img - 1]
+            img = Image.open(f'{name}')
+            blur_img = img.filter(ImageFilter.BLUR)
+            draw = ImageDraw.Draw(blur_img)
+            draw.text((blur_img.width - 175, blur_img.height - 50), "1 variant", fill=(255, 255, 255))
+            blur_img.save(f'{name.split(".")[0]}_blur.png')
+            print(f"Фото сохранено с именем {name.split('.')[0]}_blur.png")
+        except:
+            print("Фото с таким номером не существует")
